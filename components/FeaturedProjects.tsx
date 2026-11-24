@@ -175,7 +175,7 @@ export function FeaturedProjects({ projects }: { projects: RecentProject[] }) {
             className="text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl"
           >
             Selected projects,{" "}
-            <span className="text-muted">in-house and independent.</span>
+            <span className="text-muted">client, in-house, and independent.</span>
           </h2>
           <p className="mt-5 max-w-[60ch] leading-relaxed text-fg-2">
             I start from a real operational problem and scope it tightly. Then

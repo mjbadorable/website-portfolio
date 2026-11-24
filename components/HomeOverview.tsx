@@ -13,6 +13,7 @@ import { brandIcons } from "@/data/techIcons";
 import { education, experienceRoles } from "@/data/portfolioData";
 import { profile } from "@/data/profile";
 import { recentProjects } from "@/data/showcase";
+import { CopyButton } from "./CopyButton";
 import { TechIcon } from "./TechIcon";
 
 const META = "font-mono text-xs uppercase tracking-[0.14em]";
@@ -85,30 +86,21 @@ function SocialMark({ name }: { name: "github" | "linkedin" }) {
       </svg>
     );
   }
-  // No official mark is bundled for LinkedIn, so use a plain "in" monogram.
+  // LinkedIn: outline glyph (Feather icon set, MIT) to sit with the Mail icon.
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]">
-      <rect
-        x="2.5"
-        y="2.5"
-        width="19"
-        height="19"
-        rx="4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <text
-        x="12"
-        y="16.5"
-        textAnchor="middle"
-        fontSize="11"
-        fontWeight="700"
-        fill="currentColor"
-        fontFamily="var(--font-geist-sans), sans-serif"
-      >
-        in
-      </text>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-[18px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
@@ -151,14 +143,16 @@ export function HomeOverview() {
               key={p.id}
               className={`${SURFACE} flex flex-col overflow-hidden`}
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-sunken">
-                <Image
-                  src={p.image}
-                  alt={`${p.title} dashboard`}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover object-top"
-                />
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-sunken p-2.5 sm:p-3">
+                <div className="relative h-full w-full overflow-hidden rounded-lg border border-line bg-canvas shadow-[inset_0_1px_0_0_var(--highlight)]">
+                  <Image
+                    src={p.image}
+                    alt={`${p.title} dashboard`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-contain object-center"
+                  />
+                </div>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="min-h-[2.75rem] text-lg font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
@@ -308,6 +302,11 @@ export function HomeOverview() {
                 className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5"
               />
             </Link>
+            <CopyButton
+              text={profile.email}
+              label="Copy email"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-tint px-4 font-mono text-xs text-fg shadow-[inset_0_1px_0_0_var(--highlight)] transition-colors hover:border-line-strong hover:bg-surface-hover"
+            />
             <a href={`mailto:${profile.email}`} className={iconBtn}>
               <Mail aria-hidden="true" className="size-[18px]" />
               <span className="sr-only">Email</span>

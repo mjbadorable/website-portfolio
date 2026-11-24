@@ -7,9 +7,12 @@ import { PressButton } from "./Pressable";
 export function CopyButton({
   text,
   label = "Copy",
+  className,
 }: {
   text: string;
   label?: string;
+  /** Replaces the default (rounded-md) look, e.g. to match a pill row. */
+  className?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -34,7 +37,10 @@ export function CopyButton({
       type="button"
       onClick={copy}
       aria-label={copied ? "Email address copied" : "Copy email address"}
-      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-tint px-3 font-mono text-xs text-fg shadow-[inset_0_1px_0_0_var(--highlight)] transition-colors hover:border-line-strong hover:bg-surface-hover"
+      className={
+        className ??
+        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-tint px-3 font-mono text-xs text-fg shadow-[inset_0_1px_0_0_var(--highlight)] transition-colors hover:border-line-strong hover:bg-surface-hover"
+      }
     >
       {copied ? (
         <Check aria-hidden="true" className="size-3.5" />

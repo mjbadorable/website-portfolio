@@ -40,6 +40,7 @@ const BRAND: Record<string, keyof typeof brandIcons> = {
   "Google Drive API": "googledrive",
   Clerk: "clerk",
   OpenCV: "opencv",
+  Vercel: "vercel",
 };
 
 const GLYPH: Record<string, LucideIcon> = {

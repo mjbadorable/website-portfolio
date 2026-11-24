@@ -206,4 +206,24 @@ export const recentProjects: RecentProject[] = [
       outcome: "Live on Vercel. Faculty rollout is still pending.",
     },
   },
+  {
+    id: "goldsgym-iloilo",
+    title: "Gold's Gym Iloilo",
+    category: "Web apps",
+    domain: "Fitness & Local Business",
+    description:
+      "The official website for Gold's Gym Iloilo: training zones, coaches, FAQ, and a contact drawer, with a live Open/Closed badge.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    image: "/projects/goldsgym-iloilo.jpg",
+    liveUrl: "https://www.goldsgym-iloilo.com/",
+    repoUrl: "https://github.com/mjbadorable/goldsgym-iloilo-website",
+    notes: {
+      problem:
+        "The gym's earlier Framer site had an invisible training-floor image, low-contrast hours and location, empty cards, an FAQ with no answers, and dead contact buttons.",
+      approach:
+        "Rebuilt it in Next.js 16 with Tailwind v4: training zones with real photography, coach profiles, an Open/Closed badge driven by Manila opening hours, and a contact drawer that prefills a text, email, or call. All copy lives in one content folder.",
+      outcome:
+        "Live at goldsgym-iloilo.com on Vercel, with local-search metadata in place and unit tests covering the opening hours and content.",
+    },
+  },
 ];

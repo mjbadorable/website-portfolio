@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ThemeAndMotionProvider } from "@/components/ThemeAndMotionProvider";
 import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,10 +24,8 @@ const description =
 
 export const metadata: Metadata = {
   // Falls back to the live Vercel URL; set NEXT_PUBLIC_SITE_URL once a custom domain is attached.
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://website-portfolio-rho-amber.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
+  robots: { index: true, follow: true },
   title: { default: title, template: `%s · ${profile.name}` },
   description,
   authors: [{ name: profile.name }],
@@ -35,6 +34,7 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description,
+    url: "/",
     locale: "en_US",
   },
   twitter: { card: "summary_large_image", title, description },
